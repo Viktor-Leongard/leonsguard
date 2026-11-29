@@ -343,6 +343,14 @@ h3 { margin: 0; font-family: var(--display); font-size: 21px; letter-spacing: -0
   background: #000; border: 1px solid var(--line);
 }
 .reel video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+/* Still image over the video: shows whenever the clip is not playing, so a tile is never black
+   (Safari often shows no poster for preload="none" videos). Only with JS; without JS the native player shows. */
+.reel-cover {
+  display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  pointer-events: none; transition: opacity .25s;
+}
+.reels-js .reel-cover { display: block; }
+.reel.is-playing .reel-cover { opacity: 0; }
 .reel-media::after {
   /* Play hint while paused; hidden once the clip runs. */
   content: ""; position: absolute; left: 14px; bottom: 14px; width: 34px; height: 34px; border-radius: 50%;

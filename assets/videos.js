@@ -10,6 +10,7 @@
   var saveData = navigator.connection && navigator.connection.saveData;
   var auto = !reduce && !saveData;
   var ratios = new Map();
+  document.querySelector(".reel-row").classList.add("reels-js");
 
   function sync(v) {
     var fig = v.closest(".reel");
@@ -34,8 +35,10 @@
     v.removeAttribute("controls");
     v.muted = true;
     btn.hidden = false;
-    v.addEventListener("play", function () { fig.classList.add("is-playing"); });
+    // Hide the cover only once frames really run ("playing"), so loading never shows black.
+    v.addEventListener("playing", function () { fig.classList.add("is-playing"); });
     v.addEventListener("pause", function () { fig.classList.remove("is-playing"); });
+    v.addEventListener("waiting", function () { if (v.currentTime < 0.2) fig.classList.remove("is-playing"); });
     btn.addEventListener("click", function (e) { e.stopPropagation(); setSound(v, v.muted); });
     v.addEventListener("click", function () {
       if (v.paused) { play(v); if (!auto) setSound(v, true); }
@@ -43,7 +46,11 @@
     });
     if (hover && auto) {
       fig.addEventListener("mouseenter", function () { play(v); });
-      fig.addEventListener("mouseleave", function () { if (v.muted) v.pause(); });
+      fig.addEventListener("mouseleave", function () {
+        if (!v.muted) return;
+        v.pause();
+        v.currentTime = 0; // next hover starts from the beginning, cover shows meanwhile
+      });
     }
   });
 
