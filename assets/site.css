@@ -322,3 +322,9 @@ h3 { margin: 0; font-family: var(--display); font-size: 21px; letter-spacing: -0
   .club-card img { width: 72px; height: 72px; border-radius: 17px; }
   .web-grid { grid-template-columns: 1fr; }
 }
+.song-title { min-width: 0; }
+.song-date { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.listen.presave { background: transparent; color: inherit; border: 1px solid var(--line); }
+.listen.presave:hover { background: var(--btn-hover-bg); color: var(--btn-hover-fg); }
+.song-meta { flex: 1; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+.song-meta .listen { margin-top: auto; }
