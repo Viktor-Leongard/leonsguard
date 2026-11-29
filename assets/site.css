@@ -328,3 +328,54 @@ h3 { margin: 0; font-family: var(--display); font-size: 21px; letter-spacing: -0
 .listen.presave:hover { background: var(--btn-hover-bg); color: var(--btn-hover-fg); }
 .song-meta { flex: 1; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
 .song-meta .listen { margin-top: auto; }
+
+/* Promo videos */
+.videos { padding-bottom: 96px; scroll-margin-top: 16px; }
+.videos h2 { margin-bottom: 8px; }
+.section-line { margin: 0 0 24px; color: var(--muted); font-size: 17px; }
+.reel-row {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+}
+.reel { margin: 0; }
+.reel-media {
+  position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden;
+  background: #000; border: 1px solid var(--line);
+}
+.reel video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.reel-media::after {
+  /* Play hint while paused; hidden once the clip runs. */
+  content: ""; position: absolute; left: 14px; bottom: 14px; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(0, 0, 0, .55) url("/leonsguard/assets/videos/play.svg") center / 20px no-repeat;
+  pointer-events: none; transition: opacity .2s;
+}
+.reel.is-playing .reel-media::after { opacity: 0; }
+.reel-sound {
+  position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
+  border: 0; background: rgba(0, 0, 0, .55); color: #fff;
+}
+.reel-sound[hidden] { display: none; }
+.reel-sound .i-on, .reel.has-sound .reel-sound .i-off { display: none; }
+.reel.has-sound .reel-sound .i-on { display: block; }
+.reel-sound:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.reel figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 4px 0; }
+.reel figcaption a { font-weight: 600; color: inherit; text-decoration: none; }
+.reel figcaption a:hover { text-decoration: underline; }
+.reel figcaption span { font-size: 13px; color: var(--muted); }
+.reel-more { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.reel-more span { color: var(--muted); font-size: 14px; margin-right: 4px; }
+.reel-more .channel { color: inherit; border-color: var(--line); }
+.reel-more .channel:hover { color: inherit; border-color: var(--accent); }
+@media (max-width: 900px) { .reel-row { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) {
+  .videos { padding-bottom: 72px; }
+  /* Swipe row: one clip in focus, the next one peeks in. */
+  .reel-row {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 4px; scroll-padding: 0 var(--pad);
+    scrollbar-width: none;
+  }
+  .reel-row::-webkit-scrollbar { display: none; }
+  .reel-row > li { flex: 0 0 64%; scroll-snap-align: start; }
+}
