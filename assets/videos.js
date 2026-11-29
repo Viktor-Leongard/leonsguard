@@ -15,7 +15,8 @@
   function sync(v) {
     var fig = v.closest(".reel");
     fig.classList.toggle("has-sound", !v.muted);
-    fig.querySelector(".reel-sound").setAttribute("aria-pressed", v.muted ? "false" : "true");
+    var btn = fig.querySelector(".reel-sound");
+    if (btn) btn.setAttribute("aria-pressed", v.muted ? "false" : "true");
   }
   function play(v) {
     videos.forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
@@ -34,12 +35,12 @@
     var btn = fig.querySelector(".reel-sound");
     v.removeAttribute("controls");
     v.muted = true;
-    btn.hidden = false;
+    if (btn) btn.hidden = false;
     // Hide the cover only once frames really run ("playing"), so loading never shows black.
     v.addEventListener("playing", function () { fig.classList.add("is-playing"); });
     v.addEventListener("pause", function () { fig.classList.remove("is-playing"); });
     v.addEventListener("waiting", function () { if (v.currentTime < 0.2) fig.classList.remove("is-playing"); });
-    btn.addEventListener("click", function (e) { e.stopPropagation(); setSound(v, v.muted); });
+    if (btn) btn.addEventListener("click", function (e) { e.stopPropagation(); setSound(v, v.muted); });
     v.addEventListener("click", function () {
       if (v.paused) { play(v); if (!auto) setSound(v, true); }
       else setSound(v, v.muted);
