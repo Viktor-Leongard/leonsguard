@@ -387,3 +387,13 @@ h3 { margin: 0; font-family: var(--display); font-size: 21px; letter-spacing: -0
   .reel-row::-webkit-scrollbar { display: none; }
   .reel-row > li { flex: 0 0 64%; scroll-snap-align: start; }
 }
+
+/* Direct streaming links on a released song */
+.stores-row { margin: 10px 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.store {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 4px 10px;
+  border: 1px solid var(--line); border-radius: 999px; color: inherit; text-decoration: none;
+  font-size: 12px; font-weight: 600;
+}
+.store svg { flex: none; }
+.store:hover { border-color: var(--accent); color: var(--accent); }
